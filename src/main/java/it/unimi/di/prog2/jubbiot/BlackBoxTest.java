@@ -74,9 +74,18 @@ import org.junit.jupiter.api.function.Executable;
  * Every test is run for at most {@link #TIMEOUT} seconds.
  */
 public class BlackBoxTest {
-
-  /** The maximum duration of a test case, in seconds. */
-  public static final Duration TIMEOUT = Duration.ofSeconds(10);
+  
+  /**
+   * The maximum duration of a test case.
+   * 
+   * <p>Defaults to 10 seconds. If the environment variable {@code JUBBIOT_DISABLE_TIMEOUT} 
+   * is set (to any value), the timeout is effectively disabled (set to 365 days) to allow 
+   * for debugging without time constraints.
+   */
+  public static final Duration TIMEOUT = 
+    System.getenv("JUBBIOT_DISABLE_TIMEOUT") != null
+      ? Duration.ofDays(365) 
+      : Duration.ofSeconds(10);
 
   /**
    * The format for the filename containing <em>command line arguments</em> for the <em>test
